@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Pernando – Riwayat Hidup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ CSS ============ */
+:root {
+  --paper: #f4f1ff;
+  --ink: #15121f;
+  --white: #ffffff;
+  --yellow: #ffd23f;
+  --pink: #ff5d8f;
+  --blue: #3a86ff;
+  --mint: #4fe3c1;
+  --shadow: 6px 6px 0 var(--ink);
+  --bd: 3px solid var(--ink);
+  --head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #17132b; --ink: #f4f1ff; --white: #231d3d;
+  --shadow: 6px 6px 0 #000; --bd: 3px solid #f4f1ff;
+}
+:root[data-theme="dark"] .on-color { color: #15121f; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 1.1rem/1.6 var(--body); overflow-x: hidden;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Bilah atas */
+.top {
+  position: sticky; top: 0; z-index: 20; background: var(--yellow); color: #15121f;
+  border-bottom: var(--bd);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
+.logo { font: 700 1.3rem var(--head); text-decoration: none; }
+.menu { display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+.menu a, .menu button {
+  font: 600 .95rem var(--head); text-decoration: none; color: #15121f; background: none;
+  border: 2px solid transparent; border-radius: 10px; padding: .3rem .75rem; cursor: pointer;
+}
+.menu a:hover, .menu button:hover { border-color: #15121f; }
+.menu a.active { background: #15121f; color: var(--yellow); }
+
+/* Komponen umum */
+.btn {
+  display: inline-block; font: 700 1rem var(--head); text-decoration: none; cursor: pointer;
+  padding: .8rem 1.5rem; border: var(--bd); border-radius: 14px; color: #15121f;
+  background: var(--pink); box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+.btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+.btn.alt { background: var(--white); color: var(--ink); }
+.card { background: var(--white); border: var(--bd); border-radius: 20px; box-shadow: var(--shadow); padding: 1.6rem; }
+h2 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.05 var(--head); letter-spacing: -0.03em; margin-bottom: 2rem; }
+h2 span { background: var(--yellow); color: #15121f; padding: 0 .3em; border: var(--bd); border-radius: 12px; display: inline-block; transform: rotate(-1.5deg); }
+h3 { font: 700 1.3rem/1.25 var(--head); }
+section { padding: 4.5rem 0 1rem; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; padding: 4.5rem 0 3rem; }
+.hello { display: inline-block; font: 700 1rem var(--head); background: var(--mint); color: #15121f; border: var(--bd); border-radius: 99px; padding: .3rem 1rem; transform: rotate(-2deg); }
+.hero h1 { font: 700 clamp(3rem, 8.5vw, 6.2rem)/.95 var(--head); letter-spacing: -0.05em; margin: 1.3rem 0; }
+.hero h1 em {
+  font-style: normal; color: #15121f; background: var(--pink);
+  padding: 0 .15em; border: var(--bd); border-radius: 16px; display: inline-block; transform: rotate(1.5deg); box-shadow: var(--shadow);
+}
+.hero p { max-width: 46ch; font-size: 1.2rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+/* Kartu identitas */
+.id { transform: rotate(3deg); padding: 0; overflow: hidden; transition: transform .3s; }
+.id:hover { transform: rotate(0deg) scale(1.02); }
+.id .photo { background: var(--blue); aspect-ratio: 1; display: grid; place-items: center; border-bottom: var(--bd); }
+.id .photo span { font: 700 6.5rem var(--head); color: #fff; letter-spacing: -0.06em; }
+.id .photo img { width: 100%; height: 100%; object-fit: cover; }
+.id dl { padding: 1.1rem 1.4rem 1.3rem; display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; font-size: 1rem; }
+.id dt { font-weight: 600; opacity: .65; }
+
+/* Pita berjalan */
+.marquee { background: var(--ink); color: var(--paper); border-block: var(--bd); overflow: hidden; margin: 1rem 0; transform: rotate(-1deg); }
+:root[data-theme="dark"] .marquee { background: var(--pink); color: #15121f; }
+.marquee div { display: flex; width: max-content; animation: jalan 28s linear infinite; }
+.marquee span { font: 700 1.4rem var(--head); padding: .7rem 1.4rem; white-space: nowrap; }
+.marquee span::after { content: "✦"; margin-left: 2.8rem; color: var(--yellow); }
+@keyframes jalan { to { transform: translateX(-50%); } }
+
+/* Tentang + fakta singkat */
+.about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.about .teks { grid-column: 1 / -1; padding: 2rem 2.2rem; }
+.about .teks h3 { font-size: 1.6rem; margin-bottom: .8rem; }
+.about .teks p { max-width: 75ch; font-size: 1.15rem; }
+.about .teks p + p { margin-top: 1rem; }
+.fakta { text-align: center; color: #15121f; padding: 1.4rem 1rem; }
+.fakta small { display: block; font-weight: 600; opacity: .7; }
+.fakta b { display: block; font: 700 clamp(1.3rem, 2.5vw, 1.7rem)/1.2 var(--head); }
+.s1 { background: var(--yellow); } .s2 { background: var(--mint); } .s3 { background: var(--pink); }
+
+/* Keahlian */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.skill h3 { margin-bottom: .8rem; }
+.dots { display: flex; gap: .4rem; }
+.dots i { flex: 1; height: 18px; border: 2.5px solid var(--ink); border-radius: 6px; background: var(--paper); transition: background .3s; }
+.dots i.on { background: var(--c); }
+.chips { display: flex; flex-wrap: wrap; gap: .7rem; list-style: none; margin-top: 2rem; }
+.chips li { font: 600 1rem var(--head); border: var(--bd); border-radius: 99px; padding: .3rem 1.1rem; background: var(--white); box-shadow: 3px 3px 0 var(--ink); }
+.chips li:nth-child(4n+1) { background: var(--yellow); color: #15121f; }
+.chips li:nth-child(4n+2) { background: var(--mint); color: #15121f; }
+.chips li:nth-child(4n+3) { background: var(--pink); color: #15121f; }
+
+/* Perjalanan */
+.tabs { display: flex; gap: .8rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.tabs button {
+  font: 700 1rem var(--head); cursor: pointer; padding: .6rem 1.4rem; border: var(--bd); border-radius: 14px;
+  background: var(--white); color: var(--ink);
+}
+.tabs button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: var(--shadow); }
+.panel[hidden] { display: none; }
+.rows { list-style: none; display: grid; gap: 1.5rem; }
+.rows li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: start; }
+.when { font: 700 1.1rem var(--head); background: var(--yellow); color: #15121f; border: var(--bd); border-radius: 12px; padding: .5rem .8rem; text-align: center; }
+.rows li:nth-child(2) .when { background: var(--mint); } .rows li:nth-child(3) .when { background: var(--pink); }
+.where { opacity: .7; margin: .2rem 0 .6rem; }
+
+/* Kontak */
+.kontak { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.8rem; }
+.kontak ul { list-style: none; display: grid; gap: .9rem; margin-top: 1rem; }
+.kontak ul a { font-weight: 600; text-decoration-thickness: 3px; text-decoration-color: var(--pink); text-underline-offset: 4px; }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; font: 700 .98rem var(--head); }
+input, textarea {
+  font: inherit; color: var(--ink); background: var(--paper); border: var(--bd); border-radius: 12px; padding: .7rem 1rem;
+}
+input:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0 var(--blue); }
+textarea { min-height: 120px; resize: vertical; }
+.err { color: #d9244f; font: 600 .9rem var(--body); min-height: 1.1em; }
+:root[data-theme="dark"] .err { color: #ff8aa6; }
+.ok { font-weight: 600; color: #0b8f73; }
+footer { padding: 4rem 0 3rem; font-weight: 500; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+  .id { max-width: 340px; }
+  .about { grid-template-columns: 1fr; }
+  .rows li { grid-template-columns: 1fr; gap: .6rem; }
+  .when { width: fit-content; }
+  .kontak { grid-template-columns: 1fr; }
+  .top .wrap { flex-direction: column; gap: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+@media print {
+  .top, .marquee, .cta, form, .tabs { display: none; }
+  .card, .id { box-shadow: none; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#beranda">Kevin Pernando</a>
+    <nav class="menu" aria-label="Navigasi utama">
+      <a href="#beranda" class="active">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#perjalanan">Perjalanan</a>
+      <a href="#kontak">Kontak</a>
+      <button id="btnTema" type="button" aria-label="Ganti tema">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="beranda">
+    <div>
+      <span class="hello">👋 Halo, salam kenal!</span>
+      <h1>Kevin Pernando,<br><em>mahasiswa.</em></h1>
+      <p>Pengembang web dari Bengkulu Selatan, Bengkulu. Saya membuat situs yang cepat, rapi, dan enak dipakai untuk usaha kecil, sekolah, dan komunitas.</p>
+      <div class="cta">
+        <a class="btn" href="#kontak">Ayo kerja sama</a>
+        <button class="btn alt" id="btnCetak" type="button">Unduh CV (PDF)</button>
+      </div>
+    </div>
+
+    <div class="card id">
+      <div class="photo">
+        <img src="profil.jpeg" alt="Foto Kevin Pernando">
+      </div>
+      <dl>
+        <dt>Nama</dt><dd>Kevin Pernando</dd>
+        <dt>Profesi</dt><dd>Mahasiswa</dd>
+        <dt>Lahir</dt><dd>Darat Sawah, 3 September 2008</dd>
+        <dt>Bahasa</dt><dd>Indonesia, Serawai</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- Pita berjalan: ubah kata-kata sesuai keahlian Anda -->
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<div class="wrap">
+
+  <!-- ============ TENTANG ============ -->
+  <section id="tentang">
+    <h2>Sedikit <span>tentang saya</span></h2>
+    <div class="about">
+      <article class="card teks">
+        <h3></h3>
+        <p>Saya mahasiswa Program Studi Sistem Informasi angkatan 2026 di Universitas Muhammadiyah Bengkulu. Saya tertarik pada dunia teknologi, komputer, dan pengembangan sistem informasi.</p>
+        <p>Saya senang mempelajari hal-hal baru, mengembangkan kemampuan diri, serta menambah pengalaman dan relasi melalui kegiatan akademik maupun organisasi.</p>
+      </article>
+
+      <div class="card fakta s1"><small>Program Studi</small><b>Sistem Informasi</b></div>
+      <div class="card fakta s2"><small>Angkatan</small><b>2026</b></div>
+      <div class="card fakta s3"><small>Kampus</small><b>Universitas Muhammadiyah Bengkulu</b></div>
+    </div>
+  </section>
+
+  <!-- ============ KEAHLIAN ============ -->
+  <section id="keahlian">
+    <h2>Yang bisa <span>saya kerjakan</span></h2>
+    <div class="skills">
+      <!-- data-level: 1 sampai 5 kotak terisi -->
+      <div class="card skill"><h3>Microsoft Word</h3><div class="dots" data-level="4" style="--c:var(--yellow)"></div></div>
+      <div class="card skill"><h3>Microsoft Excel</h3><div class="dots" data-level="3" style="--c:var(--mint)"></div></div>
+      <div class="card skill"><h3>Microsoft Power Point</h3><div class="dots" data-level="3" style="--c:var(--pink)"></div></div>
+    </div>
+    <ul class="chips" aria-label="Alat yang dikuasai">
+      <li>GitHub</li><li>Canva</li><li>Capcut</li><li>Snapseed</li><li>Kerja tim</li>
+    </ul>
+  </section>
+
+  <!-- ============ PERJALANAN ============ -->
+  <section id="perjalanan">
+    <h2>Perjalanan <span>sekolah</span></h2>
+    <div class="tabs" role="tablist" aria-label="Pilih kategori">
+      <button role="tab" id="tab-kerja" aria-selected="true" aria-controls="panel-kerja">Pendidikan</button>
+    </div>
+
+    <div class="panel" id="panel-kerja" role="tabpanel" aria-labelledby="tab-kerja">
+      <ol class="rows">
+        <li><span class="when">2026 – Sekarang</span><div class="card"><h3>Universitas Muhammadiyah Bengkulu</h3></div></li>
+        <li><span class="when">2023 – 2026</span><div class="card"><h3>SMAN 7 Bengkulu Selatan</h3></div></li>
+        <li><span class="when">2020 – 2023</span><div class="card"><h3>SMPN 7 Bengkulu Selatan</h3></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ KONTAK ============ -->
+  <section id="kontak">
+    <h2>Hubungi saya</h2>
+    <div class="kontak">
+      <div class="card">
+        <h3>Hubungi langsung</h3>
+        <ul>
+          <li><a href="mailto:kevinfernando269@gmail.com">kevinfernando269@gmail.com</a></li>
+          <li><a href="tel:+6285764143679">+62 85764143679</a></li>
+          <li><a href="https://www.tiktok.com/@kvn__xyz?_r=1&_t=ZS-9BzfzYDKHCu" target="_blank" rel="noopener">Tiktok.com/kevinpernando</a></li>
+          <li><a href="https://www.instagram.com/keviin_prndo?jplx=MTM2cXUwMzI4NTJ3MA==" target="_blank" rel="noopener">Instagram.com/kevinpernando</a></li>
+        </ul>
+      </div>
+      <form class="card" id="formKontak" novalidate>
+        <label>Nama <input type="text" id="nama" autocomplete="name"><span class="err" id="errNama"></span></label>
+        <label>Email <input type="email" id="email" autocomplete="email"><span class="err" id="errEmail"></span></label>
+        <label>Pesan <textarea id="pesan"></textarea><span class="err" id="errPesan"></span></label>
+        <button class="btn" type="submit">Kirim pesan</button>
+        <p class="ok" id="sukses" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>© <span id="tahun"></span> Kevin Pernando. Dibuat dengan HTML, CSS, dan JavaScript.</footer>
+</div>
+
+<script>
+/* ============ JAVASCRIPT ============ */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const kurangGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 1) Tema terang / gelap
+const root = document.documentElement;
+function setTema(t) {
+  root.setAttribute('data-theme', t);
+  $('#btnTema').textContent = t === 'dark' ? '☀️' : '🌙';
+}
+setTema(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+$('#btnTema').addEventListener('click', () => setTema(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+// 2) Pita berjalan (ubah daftar kata di sini)
+const kata = ['HTML', 'CSS', 'JavaScript', 'Desain UI', 'React', 'Node.js', 'SQL', 'Figma'];
+const isiPita = kata.map((k) => `<span>${k}</span>`).join('');
+$('#marquee').innerHTML = isiPita + isiPita;   // digandakan agar putarannya mulus
+
+// 3) Menu aktif mengikuti scroll
+const tautan = $$('.menu a');
+const spy = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    if (e.isIntersecting) tautan.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+$$('#beranda, section[id]').forEach((s) => spy.observe(s));
+
+// 4) Kotak keahlian dibuat otomatis + angka statistik naik saat terlihat
+$$('.dots').forEach((d) => {
+  for (let i = 1; i <= 5; i++) d.insertAdjacentHTML('beforeend', '<i></i>');
+});
+const hitung = (b) => {
+  const target = +b.dataset.count;
+  if (kurangGerak) { b.textContent = target; return; }
+  const mulai = performance.now();
+  (function langkah(t) {
+    const p = Math.min((t - mulai) / 1200, 1);
+    b.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(langkah);
+  })(mulai);
+};
+const lihat = new IntersectionObserver((es, obs) => {
+  es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    if (e.target.dataset.count) hitung(e.target);
+    if (e.target.classList.contains('dots')) {
+      $$('i', e.target).forEach((k, i) => setTimeout(() => k.classList.toggle('on', i < +e.target.dataset.level), i * 120));
+    }
+    obs.unobserve(e.target);
+  });
+}, { threshold: 0.6 });
+$$('[data-count], .dots').forEach((n) => lihat.observe(n));
+
+// 5) Tab Pengalaman / Pendidikan
+$$('.tabs [role="tab"]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    $$('.tabs [role="tab"]').forEach((t) => {
+      const aktif = t === tab;
+      t.setAttribute('aria-selected', aktif);
+      $('#' + t.getAttribute('aria-controls')).hidden = !aktif;
+    });
+  });
+});
+
+// 6) Unduh CV lewat dialog cetak ("Simpan sebagai PDF")
+$('#btnCetak').addEventListener('click', () => {
+  $$('.panel').forEach((p) => (p.hidden = false));
+  window.print();
+});
+
+// 7) Validasi formulir → membuka aplikasi email
+$('#formKontak').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const nama = $('#nama').value.trim(), email = $('#email').value.trim(), pesan = $('#pesan').value.trim();
+  const eN = nama ? '' : 'Tuliskan nama Anda.';
+  const eE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Masukkan alamat email yang valid.';
+  const eP = pesan.length >= 10 ? '' : 'Pesan minimal 10 karakter.';
+  $('#errNama').textContent = eN; $('#errEmail').textContent = eE; $('#errPesan').textContent = eP;
+  if (eN || eE || eP) return;
+  location.href = 'mailto:kevinfernando269@gmail.com?subject=' + encodeURIComponent('Pesan dari ' + nama) +
+                  '&body=' + encodeURIComponent(pesan + '\n\nBalas ke: ' + email);
+  $('#sukses').textContent = 'Aplikasi email Anda dibuka. Tinggal tekan kirim.';
+  ev.target.reset();
+});
+
+$('#tahun').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
